@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teste de uso do James</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--m:#00D09E;--b:#3299FF;--bg:#F3F8FB;--ink:#0B2239;--mut:#52687D;--card:#fff;--ln:#D3E0EA;--ac:#1F7BE0;--bad:#D9472F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B2239;--ink:#EAF2F8;--mut:#A3B8CC;--card:#12304B;--ln:#2A4660;--ac:#6CB6FF;--bad:#FF8A73}}
+:root[data-theme="dark"]{--bg:#0B2239;--ink:#EAF2F8;--mut:#A3B8CC;--card:#12304B;--ln:#2A4660;--ac:#6CB6FF;--bad:#FF8A73}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;color:var(--ink);font:400 1rem/1.5 "DM Sans",system-ui,sans-serif;background:radial-gradient(60vw 60vw at 100% 0,rgba(50,153,255,.16),transparent 70%),radial-gradient(55vw 55vw at 0 100%,rgba(0,208,158,.16),transparent 70%),var(--bg);background-attachment:fixed}
+h1,h2{font-family:Sora,system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 8px;display:flex;justify-content:space-between;align-items:center;font:600 .9rem Sora,sans-serif;background:var(--bg)}
+.top span{color:var(--mut);font-weight:600}
+#bar{position:fixed;left:0;top:calc(env(safe-area-inset-top,0px) + 44px);height:4px;width:0;z-index:6;background:linear-gradient(90deg,var(--m),var(--b));transition:width .4s}
+main{max-width:720px;margin:0 auto;padding:78px 16px 120px}
+h2{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.1}
+.sub{margin:.3em 0 1.2em;color:var(--ac);font:600 1rem Sora,sans-serif}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px 16px;margin-bottom:14px;box-shadow:0 10px 28px rgba(11,34,57,.06)}
+.card p{margin:.2em 0}.mut{color:var(--mut);font-size:.88rem}
+.f{margin-bottom:16px}
+.l{display:block;font-weight:700;margin-bottom:6px}
+.i{width:100%;padding:11px 12px;border:1px solid var(--ln);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.i:focus{outline:3px solid var(--b);outline-offset:1px}
+.gp{display:flex;flex-wrap:wrap;gap:8px}
+.o input{position:absolute;opacity:0;pointer-events:none}
+.o span{display:inline-block;padding:9px 14px;border:1px solid var(--ln);border-radius:99px;background:var(--card);cursor:pointer;min-height:42px}
+.o input:checked+span{background:linear-gradient(135deg,var(--m),var(--b));border-color:transparent;color:#06223A;font-weight:700}
+.o input:focus-visible+span{outline:3px solid var(--b);outline-offset:2px}
+.sus{margin-bottom:16px}.sus p{margin:0 0 6px;font-weight:500}
+.sus .o span{min-width:44px;text-align:center;padding:9px 0}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+button,.btn{font:700 1rem "DM Sans",sans-serif;border-radius:99px;border:1px solid var(--ln);padding:12px 22px;cursor:pointer;background:var(--card);color:var(--ink);text-decoration:none;display:inline-block;min-height:46px}
+.p,.btn.p{background:linear-gradient(135deg,var(--m),var(--b));border:0;color:#06223A}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.acts{display:grid;gap:10px;margin:14px 0}.acts>*{text-align:center}
+.big{font:700 3rem/1 Sora,sans-serif;color:var(--ac)}
+#st{min-height:1.5em;color:var(--mut);font-size:.9rem}
+details{margin-top:10px}textarea.i{resize:vertical}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><b>Teste de uso do James</b><span id="pg"></span></div>
+<div id="bar"></div>
+<main id="m"></main>
+<div class="nav"><button id="bk">Voltar</button><button id="nx" class="p">Próximo</button></div>
+<script>
+const MAIL='asapharruda.dev@gmail.com';
+const TERMO='Você está sendo convidado(a) a participar de um teste de uso do James, assistente baseado em modelos de linguagem que gerencia agenda e e-mail, desenvolvido como TCC por Asaph Bonifácio Guimarães Arruda, sob orientação do Prof. Dr. Robinson Luis de Souza Alves. O teste dura cerca de 20 minutos. A participação é voluntária e você pode desistir a qualquer momento. Usa-se uma conta Google criada só para o teste. Seu nome não será identificado nos resultados (apenas “Participante 1”, “Participante 2” etc.) e as respostas serão usadas somente neste trabalho acadêmico.';
+const TASKS=[
+['T1','Criar','Você tem uma reunião com seu orientador amanhã às 14h. Peça ao assistente para marcar.','Evento criado para amanhã, 14:00.'],
+['T2','Data relativa','Você tem uma consulta na sexta-feira da semana que vem, às 10h. Marque no assistente.','Sexta da semana seguinte, 10:00 (anote a data que o participante tinha em mente).'],
+['T3','Pedido incompleto','Peça para marcar uma reunião amanhã, sem dizer o horário.','O sistema pede o horário antes de criar.'],
+['T4','Editar','A reunião de amanhã mudou para as 15h. Peça a alteração.','Evento remarcado.'],
+['T5','Alerta','Peça para ser avisado 30 minutos antes da reunião de amanhã.','Lembrete de 30 minutos.'],
+['T6','Cancelar','A reunião de amanhã foi cancelada. Peça para remover.','Evento removido.'],
+['T7','E-mail','Peça um resumo do seu último e-mail.','Resumo fiel ao conteúdo.'],
+['T8','Web','Descubra a cotação do dólar hoje usando o assistente.','Resposta atual, com fontes.'],
+['T9','Criar por voz','Marque uma tarefa para amanhã às 9h, falando em vez de digitando.','Evento criado e transcrição fiel.']];
+const SUS=['Eu acho que gostaria de usar esse sistema com frequência.','Eu achei o sistema desnecessariamente complexo.','Eu achei o sistema fácil de usar.','Eu acho que precisaria de ajuda de uma pessoa com conhecimentos técnicos para usar o sistema.','Eu achei que as várias funções do sistema estavam muito bem integradas.','Eu achei que o sistema apresentava muita inconsistência.','Eu imagino que as pessoas aprenderiam como usar esse sistema rapidamente.','Eu achei o sistema atrapalhado de usar.','Eu me senti confiante ao usar o sistema.','Eu precisei aprender várias coisas novas antes de conseguir usar o sistema.'];
+const AB=['O que foi mais fácil de fazer?','O que foi mais difícil ou confuso?','Houve algum momento em que o sistema fez algo diferente do que você esperava? Qual?','O que você mudaria?'];
+const RES=['Correto sozinho','Correto com ajuda','Falhou'],TENT=['1','2','3','4 ou mais'],ERR=['Nenhum','Data','Horário','Intenção','Transcrição (voz)','Outro'];
+const R=(n,o)=>'<div class="gp">'+o.map(v=>'<label class="o"><input type="radio" name="'+n+'" value="'+v+'"><span>'+v+'</span></label>').join('')+'</div>';
+const C=(n,o)=>'<div class="gp">'+o.map(v=>'<label class="o"><input type="checkbox" name="'+n+'" value="'+v+'"><span>'+v+'</span></label>').join('')+'</div>';
+const F=(l,x)=>'<div class="f">'+(l?'<label class="l">'+l+'</label>':'')+x+'</div>';
+const I=(n,t)=>'<input class="i" name="'+n+'" type="'+(t||'text')+'" autocomplete="off">';
+const X=n=>'<textarea class="i" name="'+n+'" rows="3"></textarea>';
+const ST=[
+{h:'Consentimento',s:'Leia o termo com o participante',b:()=>'<div class="card"><p>'+TERMO+'</p></div>'+F('','<label class="o"><input type="checkbox" name="aceite"><span>Li o termo e concordo em participar.</span></label>')+F('Participante (P1, P2...)',I('id'))+F('Data da sessão',I('data','date'))+F('Modalidade',R('mod',['Presencial','Remota'])),ok:()=>A.aceite&&(A.id||'').trim()&&A.data&&A.mod},
+{h:'Perfil',s:'Antes das tarefas',b:()=>F('Faixa etária',R('faixa',['18–24','25–34','35–44','45 ou mais']))+F('Área de formação ou atuação',I('area'))+F('Frequência de uso de assistentes virtuais (Siri, Alexa, Google Assistente)',R('freq',['Nunca','Raramente','Algumas vezes por semana','Diariamente']))+F('Costuma usar o Google Agenda?',R('agenda',['Sim','Não'])),ok:()=>A.faixa&&(A.area||'').trim()&&A.freq&&A.agenda},
+...TASKS.map((t,k)=>({h:t[0]+' · '+t[1],s:k==8?'Canal: voz':'Canal: texto',b:()=>'<div class="card"><p class="mut">Cenário para o participante</p><p>'+t[2]+'</p><p class="mut" style="margin-top:10px">Esperado (aplicador)</p><p>'+t[3]+'</p></div>'+F('Resultado',R(k+'r',RES))+F('Tentativas',R(k+'t',TENT))+F('Tipo de erro',C(k+'e',ERR))+F('Texto exato digitado ou falado',X(k+'x'))+F('Observações',X(k+'o')),ok:()=>A[k+'r']&&A[k+'t']&&(A[k+'e']||[]).length})),
+{h:'Questionário SUS',s:'Passe o aparelho ao participante · 1 = discordo totalmente, 5 = concordo totalmente',b:()=>SUS.map((q,i)=>'<div class="sus"><p>'+(i+1)+'. '+q+'</p>'+R('s'+i,['1','2','3','4','5'])+'</div>').join('')+'<div class="card"><span class="mut">Pontuação SUS</span><div class="big" id="ss">—</div></div>',ok:()=>susScore()!==null},
+{h:'Perguntas finais',s:'Respostas livres',b:()=>AB.map((q,i)=>F(q,X('a'+i))).join(''),ok:()=>true},
+{h:'Revisão e envio',s:'Escolha como enviar as respostas',b:()=>'<div class="card"><span class="mut">Participante</span><p><b id="fp"></b></p><span class="mut">Pontuação SUS</span><div class="big" id="fs">—</div><p class="mut" id="fr"></p></div><div class="acts"><a id="ml" class="btn p" href="#">Enviar por e-mail</a><button id="cp">Copiar respostas</button><button id="dl" hidden>Baixar arquivo</button><button id="sv" hidden>Salvar no registro do teste</button><button id="nv">Novo participante (limpa o formulário)</button></div><p id="st" role="status"></p><p class="mut">O e-mail abre no seu aplicativo de e-mail, já endereçado a '+MAIL+'. As respostas completas também são copiadas: se o texto vier resumido, cole-as no corpo da mensagem.</p><details><summary>Ver texto completo</summary><textarea class="i" id="tt" rows="12" readonly></textarea></details>',ok:()=>true}
+];
+let A={},i=0,DB=null,DL=null;
+try{const d=JSON.parse(localStorage.getItem('james-teste')||'null');if(d){A=d.A||{};i=Math.min(d.i||0,ST.length-1)}}catch(e){}
+if(!A.data)A.data=new Date().toISOString().slice(0,10);
+const m=document.getElementById('m'),nx=document.getElementById('nx'),bk=document.getElementById('bk');
+const save=()=>{try{localStorage.setItem('james-teste',JSON.stringify({A,i}))}catch(e){}};
+const g=k=>(A[k]&&String(A[k]).trim())||'—';
+function susScore(){let s=0;for(let k=0;k<10;k++){const v=+A['s'+k];if(!v)return null;s+=k%2?5-v:v-1}return s*2.5}
+function texto(){const L=['TESTE DE USO DO JAMES','Participante: '+g('id'),'Data: '+g('data')+' | Modalidade: '+g('mod'),'','PERFIL','Faixa etária: '+g('faixa'),'Área: '+g('area'),'Assistentes virtuais: '+g('freq'),'Usa Google Agenda: '+g('agenda'),''];
+TASKS.forEach((t,k)=>L.push(t[0]+' – '+t[1]+' ('+(k==8?'voz':'texto')+')','  Resultado: '+g(k+'r')+' | Tentativas: '+g(k+'t')+' | Erros: '+((A[k+'e']||[]).join(', ')||'—'),'  Texto: '+g(k+'x'),'  Obs.: '+g(k+'o')));
+L.push('','SUS: '+(susScore()??'incompleto')+' (itens: '+SUS.map((_,k)=>A['s'+k]||'?').join(',')+')','','PERGUNTAS ABERTAS');
+AB.forEach((q,k)=>L.push((k+1)+'. '+q,'   '+g('a'+k)));return L.join('\n')}
+function compacto(){return 'Teste James – '+g('id')+' – '+g('data')+'\nSUS: '+(susScore()??'incompleto')+'\n\n'+TASKS.map((t,k)=>t[0]+': '+g(k+'r')+' | '+g(k+'t')+' tent. | '+((A[k+'e']||[]).join('/')||'—')).join('\n')+'\n\n(Respostas completas copiadas para a área de transferência: cole abaixo.)\n\n'}
+function copy(t){return(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()})}
+const st=t=>{const e=document.getElementById('st');if(e)e.textContent=t};
+function fill(){m.querySelectorAll('[name]').forEach(e=>{const n=e.name,v=A[n];if(e.type==='radio')e.checked=v===e.value;else if(n==='aceite')e.checked=!!v;else if(e.type==='checkbox')e.checked=(v||[]).includes(e.value);else e.value=v||''})}
+function final(){const s=susScore(),c=[0,1,2].map(x=>TASKS.filter((t,k)=>A[k+'r']===RES[x]).length);
+const e=(id,t)=>{const o=document.getElementById(id);if(o)o.textContent=t};
+e('fp',g('id'));e('fs',s===null?'—':s);e('fr',c[0]+' corretas sozinho · '+c[1]+' com ajuda · '+c[2]+' falhas');
+const tx=texto(),t=document.getElementById('tt');if(t)t.value=tx;
+const sub='Teste James – '+g('id')+(s!==null?' – SUS '+s:''),full=encodeURIComponent(tx),body=full.length<1800?full:encodeURIComponent(compacto());
+const ml=document.getElementById('ml');if(ml)ml.href='mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+'&body='+body;
+const d=document.getElementById('dl'),v=document.getElementById('sv');if(d)d.hidden=!DL;if(v)v.hidden=!DB}
+function upd(){const s=ST[i];nx.disabled=!s.ok();nx.hidden=i===ST.length-1;bk.hidden=i===0;
+document.getElementById('pg').textContent=(i+1)+' / '+ST.length;document.getElementById('bar').style.width=((i+1)/ST.length*100)+'%';
+const ss=document.getElementById('ss');if(ss){const v=susScore();ss.textContent=v===null?'—':v}if(i===ST.length-1)final()}
+function go(n){i=n;const s=ST[i];m.innerHTML='<h2>'+s.h+'</h2><p class="sub">'+s.s+'</p>'+s.b();fill();upd();save();scrollTo(0,0)}
+m.addEventListener('input',e=>{const t=e.target,n=t.name;if(!n)return;
+if(n==='aceite')A[n]=t.checked;else if(t.type==='checkbox')A[n]=[...m.querySelectorAll('[name="'+n+'"]:checked')].map(x=>x.value);else A[n]=t.value;save();upd()});
+m.addEventListener('click',async e=>{const id=e.target.id;
+if(id==='ml')copy(texto());
+else if(id==='cp'){await copy(texto());st('Respostas copiadas.')}
+else if(id==='dl'&&DL){try{await DL.save({filename:'teste-james-'+((A.id||'p').toLowerCase().replace(/[^a-z0-9]/g,'')||'p')+'.txt',data:texto()});st('Arquivo salvo.')}catch(x){st('Não foi possível baixar.')}}
+else if(id==='sv'&&DB){const k=((A.id||'p').toLowerCase().replace(/[^a-z0-9]/g,'')||'p')+'-'+Date.now();try{await DB.collection('respostas').doc(k).set({participante:A.id||'',data:A.data||'',sus:susScore(),respostas:A,texto:texto()});st('Salvo no registro do teste.')}catch(x){st('Não foi possível salvar o registro.')}}
+else if(id==='nv'){A={data:new Date().toISOString().slice(0,10)};go(0)}});
+nx.onclick=()=>{if(i<ST.length-1)go(i+1)};bk.onclick=()=>{if(i>0)go(i-1)};
+if(window.claude&&claude.use){claude.use('db').then(x=>{DB=x;if(i===ST.length-1)final()}).catch(()=>{});claude.use('downloads').then(x=>{DL=x;if(i===ST.length-1)final()}).catch(()=>{})}
+go(i);
+</script>
+</body>
+</html>
